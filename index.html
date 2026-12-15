@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Sites</title>
+  <meta name="description" content="A small collection of standalone website demos hosted together on GitHub Pages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F3EE;
+      --surface: #FFFDFC;
+      --ink: #1F1D1A;
+      --muted: #6A655D;
+      --line: #DDD6CC;
+      --accent: #2F5D4A;
+      --accent-soft: #E8EFEA;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      background-image: radial-gradient(rgba(47,93,74,0.035) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .lede {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 0 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      box-shadow: 0 1px 2px rgba(31,29,26,0.03);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(31,29,26,0.07);
+      border-color: #CFC6B8;
+    }
+    .tag {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.7rem;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      flex-grow: 1;
+    }
+    .card .meta {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: #7A756D;
+    }
+    .visit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .visit span { transition: transform 160ms ease; }
+    .card:hover .visit span { transform: translateX(4px); }
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .card-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: var(--radius);
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer a { color: var(--accent); text-underline-offset: 3px; }
+    @media (max-width: 640px) {
+      .wrap { padding: 40px 18px 56px; }
+      .card { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">GitHub Pages Collection</p>
+    <h1>Three web demos, one home.</h1>
+    <p class="lede">A small collection of standalone static website concepts, each hosted in its own subfolder and served together from a single repository.</p>
+
+    <ul class="grid">
+      <li>
+        <a class="card-link" href="./fern-and-kettle/">
+          <article class="card">
+            <p class="tag">Cafe Website</p>
+            <h2>Fern &amp; Kettle</h2>
+            <p>A neighborhood-cafe landing page with a turnable book menu, QR table ordering flow, booking drawer, and UPI payment handoff.</p>
+            <p class="meta">Single-page static site &middot; HTML/CSS/JS</p>
+            <div class="visit">Visit site <span aria-hidden="true">&rarr;</span></div>
+          </article>
+        </a>
+      </li>
+
+      <li>
+        <a class="card-link" href="./draftworks/">
+          <article class="card">
+            <p class="tag">Studio Portfolio</p>
+            <h2>Draft Works</h2>
+            <p>A digital production studio portfolio featuring a kinetic hero, project showcase, capabilities, and an interactive scope/estimator section.</p>
+            <p class="meta">Static site &middot; HTML/CSS/JS</p>
+            <div class="visit">Visit site <span aria-hidden="true">&rarr;</span></div>
+          </article>
+        </a>
+      </li>
+
+      <li>
+        <a class="card-link" href="./ascua/">
+          <article class="card">
+            <p class="tag">Restaurant Concept</p>
+            <h2>Ascua</h2>
+            <p>A wood-fired hearth &amp; ember kitchen concept with a warm editorial palette, bold display typography, and immersive food photography.</p>
+            <p class="meta">Single-file static page &middot; HTML/CSS</p>
+            <div class="visit">Visit site <span aria-hidden="true">&rarr;</span></div>
+          </article>
+        </a>
+      </li>
+    </ul>
+
+    <footer>
+      <span>Hosted on GitHub Pages from the <a href="https://github.com/wolferd-wolf/portfolio-sites">wolferd-wolf/portfolio-sites</a> repository.</span>
+      <span>Three independent demos, no shared build step.</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ascua — Wood-Fired Hearth & Ember Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Petrona:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Ascua Design System — Impeccable Craft
+   * Strict Palette:
+   *  - 65-70% Orangish-White Paper: #F4E8D0 (main ground) & #EAD8BF (surfaces)
+   *  - 20% Ember Orange: #BE4208, #D44A0B
+   *  - 10-15% Deep Hearth Brown: #4A3728, #26190E
+   * ZERO pure white (#ffffff) anywhere.
+   */
+  :root{
+    --paper:#F4E8D0;
+    --paper-surface:#EAD8BF;
+    --paper-depth:#DFCAAE;
+    --paper-pressed:#D6C0A2;
+    --ember:#BE4208;
+    --ember-light:#D44A0B;
+    --ember-dark:#8E3004;
+    --ember-glow:rgba(190,66,8,0.22);
+    --brown:#4A3728;
+    --brown-dark:#26190E;
+    --ink:#1B130B;
+    --muted:#5E4A37;
+    --maxw:1220px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Petrona",Georgia,serif;
+    font-size:1.05rem;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(74,55,40,0.04) 1px, transparent 1px);
+    background-size:24px 24px;
+  }
+
+  /* Themed Browser Surfaces */
+  ::selection{background:var(--ember);color:var(--paper);}
+  ::-webkit-scrollbar{width:8px;background:var(--paper-surface);}
+  ::-webkit-scrollbar-thumb{background:var(--brown);border-radius:4px;}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;}
+
+  /* Typography */
+  h1,h2,h3,h4,.display{
+    font-family:"Big Shoulders Display",sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    line-height:1.05;
+  }
+  .tabular{font-variant-numeric:tabular-nums;}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 2rem;}
+  a{color:var(--ember);text-decoration:none;transition:color .2s;}
+  a:hover{color:var(--ember-light);}
+  .section{padding:6.5rem 0;}
+  
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--ember);color:var(--paper);
+    padding:1rem 2.2rem;border-radius:4px;font-family:"Big Shoulders Display",sans-serif;
+    font-weight:800;letter-spacing:0.08em;text-transform:uppercase;font-size:1.05rem;
+    border:2px solid var(--ember);cursor:pointer;transition:all .25s ease;
+  }
+  .btn:hover{background:var(--ember-dark);border-color:var(--ember-dark);color:var(--paper);}
+  
+  .btn-hollow{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:transparent;border:2px solid var(--brown);color:var(--ink);
+    padding:1rem 2.2rem;border-radius:4px;font-family:"Big Shoulders Display",sans-serif;
+    font-weight:800;letter-spacing:0.08em;text-transform:uppercase;font-size:1.05rem;
+    cursor:pointer;transition:all .25s ease;
+  }
+  .btn-hollow:hover{border-color:var(--ember);color:var(--ember);background:rgba(190,66,8,0.06);}
+
+  /* Header & Navigation */
+  header{
+    position:sticky;top:0;background:rgba(244,232,208,0.96);backdrop-filter:blur(10px);
+    z-index:60;border-bottom:1px solid rgba(74,55,40,0.18);
+  }
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;max-width:var(--maxw);margin:0 auto;}
+  .logo{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:2.1rem;letter-spacing:0.06em;color:var(--ink);}
+  .logo span{color:var(--ember);}
+  .nav-links{display:none;gap:2.2rem;align-items:center;list-style:none;}
+  .nav-links a{
+    color:var(--ink);font-weight:700;font-size:1.05rem;letter-spacing:0.05em;
+    font-family:"Big Shoulders Display",sans-serif;text-transform:uppercase;
+  }
+  .nav-links a:hover{color:var(--ember);}
+  .menu-toggle{display:block;background:none;border:none;font-size:1.8rem;color:var(--ink);cursor:pointer;}
+  @media(min-width:860px){
+    .nav-links{display:flex;}
+    .menu-toggle{display:none;}
+  }
+
+  /* 
+   * HERO SECTION — Editorial Restaurant Presentation
+   */
+  .hero{
+    position:relative;padding:5.5rem 0 6rem;
+    background:var(--paper);border-bottom:1px solid rgba(74,55,40,0.15);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:4.5rem;align-items:center;
+  }
+  .hero-stamp{
+    display:inline-block;border:1.5px dashed var(--ember);color:var(--ember);
+    padding:0.35rem 0.85rem;border-radius:4px;font-family:"Big Shoulders Display",sans-serif;
+    font-weight:800;letter-spacing:0.1em;font-size:0.9rem;text-transform:uppercase;margin-bottom:1.5rem;
+  }
+  .hero h1{
+    font-size:clamp(3.6rem,7vw,5.8rem);color:var(--ink);margin-bottom:1.5rem;
+  }
+  .hero h1 span.ember{color:var(--ember);}
+  .hero-narrative{
+    font-size:1.25rem;color:var(--muted);max-width:52ch;line-height:1.65;margin-bottom:2.2rem;
+  }
+  .hero-actions{display:flex;gap:1.25rem;flex-wrap:wrap;}
+  
+  .hero-service-readouts{
+    display:flex;gap:2rem;margin-top:2.8rem;padding-top:2rem;
+    border-top:1px solid rgba(74,55,40,0.18);flex-wrap:wrap;
+  }
+  .readout-item{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.1rem;
+    letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);
+  }
+  .readout-item span{color:var(--ember);margin-right:0.35rem;}
+
+  /* Hero Photography Frame */
+  .hero-visual-frame{
+    position:relative;width:100%;
+  }
+  .hero-image-container{
+    position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;
+    background:var(--brown-dark);border:2px solid var(--brown);
+    box-shadow:0 24px 60px rgba(74,55,40,0.28);
+  }
+  .hero-image-container img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .hero-caption-card{
+    position:absolute;bottom:-1.5rem;left:2rem;right:2rem;
+    background:var(--paper-surface);border:1px solid rgba(74,55,40,0.22);
+    border-top:2px solid var(--ember);padding:1.1rem 1.5rem;border-radius:4px;
+    box-shadow:0 12px 30px rgba(74,55,40,0.18);display:flex;justify-content:space-between;align-items:center;
+  }
+  .hero-caption-title{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.1rem;
+    letter-spacing:0.05em;color:var(--ink);text-transform:uppercase;
+  }
+  .hero-caption-meta{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:0.95rem;
+    letter-spacing:0.04em;color:var(--ember);text-transform:uppercase;
+  }
+
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:3.5rem;}
+    .hero-caption-card{position:relative;bottom:0;left:0;right:0;margin-top:1rem;}
+  }
+
+  /* Ticker Band */
+  .ticker{
+    background:var(--brown-dark);color:var(--paper);padding:1.25rem 0;
+    overflow:hidden;border-top:2px solid var(--ember);border-bottom:2px solid var(--ember);
+  }
+  .ticker-wrap{display:flex;align-items:center;gap:2rem;}
+  .ticker-tag{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:900;letter-spacing:0.12em;
+    font-size:1rem;color:var(--ember-light);text-transform:uppercase;flex-shrink:0;padding-left:2rem;
+  }
+  .ticker-track{
+    display:flex;gap:3.5rem;flex-shrink:0;animation:marquee 28s linear infinite;
+  }
+  .ticker-track span{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.15rem;
+    letter-spacing:0.06em;color:var(--paper);white-space:nowrap;text-transform:uppercase;
+  }
+  @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* 
+   * INTERACTIVE SECTION: FROM THE PASS
+   * Real photography + Interactive Hearth Heat Filter
+   */
+  .hearth-filter-bar{
+    display:flex;gap:0.8rem;margin-top:2rem;flex-wrap:wrap;
+  }
+  .filter-tab{
+    background:var(--paper-surface);border:1px solid rgba(74,55,40,0.22);color:var(--ink);
+    padding:0.6rem 1.2rem;border-radius:4px;font-family:"Big Shoulders Display",sans-serif;
+    font-weight:800;font-size:0.95rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:all .2s;
+  }
+  .filter-tab.active, .filter-tab:hover{
+    background:var(--ember);border-color:var(--ember);color:var(--paper);
+  }
+
+  .pass-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2.5rem;margin-top:2.5rem;
+  }
+  .pass-plate{
+    background:var(--paper-surface);border:1px solid rgba(74,55,40,0.2);
+    border-radius:8px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 12px 32px rgba(74,55,40,0.08);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+  }
+  .pass-plate:hover{
+    transform:translateY(-6px);border-color:var(--ember);box-shadow:0 20px 45px rgba(190,66,8,0.2);
+  }
+  .pass-plate.dimmed{opacity:0.35;filter:grayscale(0.6);transform:none;}
+  .pass-plate-photo{
+    position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:var(--brown-dark);
+  }
+  .pass-plate-photo img{
+    width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;
+  }
+  .pass-plate:hover .pass-plate-photo img{transform:scale(1.05);}
+  .pass-plate-heat{
+    position:absolute;top:1rem;right:1rem;background:var(--brown-dark);color:var(--paper);
+    border:1px solid var(--ember);padding:0.4rem 0.8rem;border-radius:3px;
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;
+  }
+  .pass-plate-body{padding:1.8rem;display:flex;flex-direction:column;flex-grow:1;}
+  .pass-plate-title{font-size:1.55rem;color:var(--ink);margin-bottom:0.4rem;}
+  .pass-plate-method{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;color:var(--ember);
+    font-size:1.05rem;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.8rem;
+  }
+  .pass-plate-desc{color:var(--muted);font-size:1.05rem;line-height:1.55;margin-bottom:1.5rem;}
+  .pass-plate-footer{
+    margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    padding-top:1.2rem;border-top:1px solid rgba(74,55,40,0.15);
+  }
+  .pass-plate-price{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:1.8rem;color:var(--brown);
+  }
+  .pass-plate:hover .pass-plate-price{color:var(--ember);}
+
+  /* 
+   * CREED BAND — Full-width Pure Ember Orange with White Petrona Serif Quotation
+   */
+  .creed-band{
+    background:var(--ember);color:#ffffff;padding:6rem 2rem;text-align:center;
+  }
+  .creed-quote{
+    font-family:"Petrona",Georgia,serif;font-size:clamp(1.8rem,3.8vw,2.8rem);
+    font-weight:600;font-style:italic;line-height:1.3;max-width:44ch;margin:0 auto 1.2rem;
+  }
+  .creed-source{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.2rem;
+    letter-spacing:0.12em;text-transform:uppercase;opacity:0.95;
+  }
+
+  /* 
+   * GALLERY — Moments from Service & Cellar
+   */
+  .gallery-section{background:var(--paper-depth);padding:6.5rem 0;}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.2rem;margin-top:3rem;
+  }
+  .gallery-card{
+    background:var(--paper-surface);border:1px solid rgba(74,55,40,0.22);
+    border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(74,55,40,0.12);
+  }
+  .gallery-frame{aspect-ratio:4/3;overflow:hidden;background:var(--brown-dark);}
+  .gallery-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .gallery-card:hover .gallery-frame img{transform:scale(1.05);}
+  .gallery-card figcaption{
+    padding:1.4rem;border-top:1px solid rgba(74,55,40,0.15);font-size:1rem;color:var(--muted);
+  }
+  .gallery-card figcaption b{
+    display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;
+    font-size:1.15rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);margin-bottom:0.35rem;
+  }
+
+  /* 
+   * SEASONAL MENU — Restaurant Table Layout with Sommelier Pairing Integration
+   */
+  .menu-table-container{
+    background:var(--paper-surface);border:1px solid rgba(74,55,40,0.22);border-radius:8px;
+    padding:2rem;margin-top:3rem;box-shadow:0 12px 32px rgba(74,55,40,0.08);overflow-x:auto;
+  }
+  table.menu-table{width:100%;border-collapse:collapse;text-align:left;}
+  table.menu-table th{
+    padding:1.2rem 1.4rem;font-family:"Big Shoulders Display",sans-serif;
+    font-weight:900;font-size:1.1rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--brown);border-bottom:2px solid var(--brown);
+  }
+  table.menu-table td{
+    padding:1.35rem 1.4rem;border-bottom:1px solid rgba(74,55,40,0.15);vertical-align:middle;
+  }
+  table.menu-table tr:last-child td{border-bottom:none;}
+  table.menu-table tr:hover td{background:rgba(190,66,8,0.06);}
+  .menu-dish-title{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.25rem;
+    letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);
+  }
+  .menu-provenance-badge{
+    display:inline-block;font-family:"Big Shoulders Display",sans-serif;font-size:0.85rem;
+    font-weight:800;letter-spacing:0.05em;text-transform:uppercase;background:rgba(74,55,40,0.12);
+    color:var(--brown);padding:0.2rem 0.55rem;border-radius:3px;margin-left:0.6rem;
+  }
+  .menu-technique-copy{color:var(--muted);font-size:1.05rem;line-height:1.5;}
+  .menu-price-val{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:1.55rem;
+    color:var(--ember);white-space:nowrap;
+  }
+  .pair-pill{
+    display:inline-block;font-family:"Big Shoulders Display",sans-serif;font-size:0.85rem;
+    font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:var(--ember);
+    background:rgba(190,66,8,0.08);border:1px solid rgba(190,66,8,0.25);
+    padding:0.25rem 0.65rem;border-radius:3px;margin-top:0.4rem;cursor:pointer;transition:all .2s;
+  }
+  .pair-pill:hover{background:var(--ember);color:var(--paper);}
+
+  /* 
+   * THE CELLAR & SOMMELIER HARMONIES
+   */
+  .cellar-section{background:var(--paper-depth);padding:6.5rem 0;}
+  .cellar-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:2.2rem;margin-top:3rem;
+  }
+  .wine-entry{
+    background:var(--paper-surface);border:1px solid rgba(74,55,40,0.22);border-radius:8px;
+    padding:2rem;box-shadow:0 10px 28px rgba(74,55,40,0.08);transition:all .25s ease;
+  }
+  .wine-entry:hover{transform:translateY(-4px);border-color:var(--ember);}
+  .wine-entry.highlighted{
+    border-color:var(--ember);box-shadow:0 0 0 3px var(--ember-glow), 0 16px 36px rgba(190,66,8,0.25);
+    background:var(--paper-pressed);
+  }
+  .wine-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.6rem;}
+  .wine-name{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.35rem;
+    letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);
+  }
+  .wine-price-tag{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:1.35rem;color:var(--ember);
+  }
+  .wine-provenance{color:var(--muted);font-size:1rem;margin-bottom:1.4rem;}
+  .wine-pairing-block{
+    background:rgba(190,66,8,0.08);padding:1rem 1.25rem;border-radius:4px;
+    border:1px solid rgba(190,66,8,0.2);
+  }
+  .wine-pairing-label{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:0.95rem;
+    letter-spacing:0.06em;text-transform:uppercase;color:var(--ember);margin-bottom:0.35rem;display:block;
+  }
+  .wine-pairing-text{font-size:0.98rem;color:var(--brown-dark);line-height:1.5;}
+
+  /* 
+   * ATMOSPHERIC SEATING & RESERVATION SECTION
+   */
+  .booking-section{background:var(--brown-dark);color:var(--paper);padding:6.5rem 0;}
+  .booking-card{
+    max-width:880px;margin:0 auto;background:#1D1309;border:2px solid var(--ember);
+    border-radius:10px;padding:3rem 2.8rem;box-shadow:0 24px 60px rgba(0,0,0,0.5);
+  }
+  .booking-card h2{color:var(--paper);text-align:center;font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:0.5rem;}
+  .booking-subtext{text-align:center;color:#D8C4B0;font-size:1.15rem;margin-bottom:2.2rem;}
+  
+  /* Seating Selector Tabs */
+  .seating-preview-bar{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;
+  }
+  .seating-option{
+    background:#2A1B10;border:1px solid rgba(255,179,107,0.25);border-radius:6px;padding:1.2rem;
+    cursor:pointer;transition:all .2s ease;text-align:center;
+  }
+  .seating-option:hover, .seating-option.active{
+    background:#382315;border-color:var(--ember);box-shadow:0 0 16px rgba(190,66,8,0.4);
+  }
+  .seating-title{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.15rem;
+    color:var(--paper);letter-spacing:0.04em;text-transform:uppercase;display:block;margin-bottom:0.3rem;
+  }
+  .seating-desc{font-size:0.85rem;color:#D8C4B0;line-height:1.4;}
+
+  .booking-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;}
+  .field-group{display:flex;flex-direction:column;gap:0.5rem;}
+  .field-group label{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:0.95rem;
+    letter-spacing:0.08em;text-transform:uppercase;color:#FFB36B;
+  }
+  .field-group input, .field-group select{
+    width:100%;padding:1rem;border:1px solid rgba(255,179,107,0.3);background:#2E1E12;
+    border-radius:4px;font-family:inherit;font-size:1.05rem;color:var(--paper);
+  }
+  .field-group input:focus, .field-group select:focus{
+    border-color:var(--ember);outline:none;box-shadow:0 0 0 3px rgba(190,66,8,0.4);
+  }
+
+  /* Inline Confirmation Slip */
+  .confirmation-slip{
+    display:none;background:var(--paper-surface);border:2px solid var(--ember);
+    border-radius:6px;padding:2.2rem;color:var(--ink);text-align:center;margin-top:2.2rem;
+  }
+  .confirmation-code{
+    font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:2.4rem;
+    color:var(--ember);letter-spacing:0.08em;margin:1rem 0;background:var(--paper);
+    padding:0.6rem;border-radius:4px;border:1px dashed var(--ember);
+  }
+
+  /* Footer */
+  footer{
+    background:var(--paper);border-top:1px solid rgba(74,55,40,0.2);padding:4rem 0 2.5rem;color:var(--muted);
+  }
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;
+  }
+  .footer-brand .logo{font-size:2.2rem;margin-bottom:0.5rem;}
+  .footer-meta p{font-size:1.05rem;line-height:1.6;}
+  .footer-bottom{
+    margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid rgba(74,55,40,0.15);
+    font-size:0.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  }
+
+  @media(max-width:768px){
+    .seating-preview-bar{grid-template-columns:1fr;}
+    .section{padding:4.5rem 0;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .ticker-track{animation:none;}
+    html{scroll-behavior:auto;}
+    .pass-plate:hover{transform:none;}
+    .wine-entry:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Ascua<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#pass">From the Pass</a></li>
+      <li><a href="#gallery">Service Gallery</a></li>
+      <li><a href="#menu">Seasonal Menu</a></li>
+      <li><a href="#cellar">Cellar & Wine</a></li>
+      <li><a href="#visit" class="btn" style="padding:0.6rem 1.4rem;font-size:0.95rem;">Book Table</a></li>
+    </ul>
+    <button class="menu-toggle" aria-label="Toggle Navigation">&#9776;</button>
+  </nav>
+</header>
+
+<!-- HERO SECTION: Magazine-Editorial Layout -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-stamp">Est. 2024 &bull; English Oak Hearth &bull; London</div>
+        <h1>Ascua.<br><span class="ember">Fire.</span> at service.</h1>
+        <p class="hero-narrative">
+          Live English oak and seasoned beechwood hearth cooking. Prime dry-aged cuts, Cornish dayboat catch, and ash-buried root vegetables lifted straight from glowing embers into a warm, low-lit dining room.
+        </p>
+        
+        <div class="hero-actions">
+          <a href="#visit" class="btn">Book a Table</a>
+          <a href="#menu" class="btn-hollow">Explore Seasonal Menu</a>
+        </div>
+
+        <div class="hero-service-readouts">
+          <div class="readout-item"><span>420°C</span> Oak Service Hearth</div>
+          <div class="readout-item"><span>180°C</span> Banked Charcoal Embers</div>
+          <div class="readout-item"><span>60-Day</span> Skin-Contact Cellar</div>
+        </div>
+      </div>
+      
+      <!-- Editorial Image Presentation (No code visuals, no emoji tags) -->
+      <div class="hero-visual-frame">
+        <div class="hero-image-container">
+          <img src="img/hero.jpg" alt="Glowing wood embers and live fire at the Ascua hearth">
+        </div>
+        <div class="hero-caption-card">
+          <span class="hero-caption-title">The Oak Hearth &bull; Daily Fire Service</span>
+          <span class="hero-caption-meta">Service 17:30 to Late</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER BAND -->
+<section class="ticker">
+  <div class="ticker-wrap">
+    <div class="ticker-tag">Off the Fire Tonight</div>
+    <div class="ticker-track">
+      <span>Ember-roasted organic celeriac &bull; 12-hour oak smoked prime short rib &bull; Line-caught Cornish sea bream &bull; Burnt heather honey tart &bull; Hearth sourdough flatbread &bull; Charred winter leek &bull; Wood-roasted bone marrow canoe &bull; </span>
+      <span>Ember-roasted organic celeriac &bull; 12-hour oak smoked prime short rib &bull; Line-caught Cornish sea bream &bull; Burnt heather honey tart &bull; Hearth sourdough flatbread &bull; Charred winter leek &bull; Wood-roasted bone marrow canoe &bull; </span>
+    </div>
+  </div>
+</section>
+
+<!-- FROM THE PASS: Signature plates + Interactive Hearth Zone Filter -->
+<section class="section" id="pass">
+  <div class="container">
+    <h2 style="font-size:clamp(2.4rem,4.5vw,3.6rem);color:var(--ink);">Straight from the Pass</h2>
+    <p style="color:var(--muted);font-size:1.2rem;max-width:58ch;margin-top:0.75rem;">
+      Signature wood-fired plates lifted straight off glowing embers and served hot on handmade earthenware.
+    </p>
+
+    <!-- Interactive Hearth Method Filter -->
+    <div class="hearth-filter-bar">
+      <button class="filter-tab active" onclick="filterHearth('all', this)">All Fire Methods</button>
+      <button class="filter-tab" onclick="filterHearth('sear', this)">Oak Gridiron (420°C)</button>
+      <button class="filter-tab" onclick="filterHearth('smoke', this)">12-Hour Oak Smoke (180°C)</button>
+      <button class="filter-tab" onclick="filterHearth('ash', this)">Ash Immersion (200°C)</button>
+    </div>
+
+    <div class="pass-grid" id="pass-plates-container">
+      <div class="pass-plate" data-method="sear">
+        <div class="pass-plate-photo">
+          <img src="img/bream.jpg" alt="Ember-grilled line-caught sea bream" loading="lazy">
+          <div class="pass-plate-heat">420°C Direct Sear</div>
+        </div>
+        <div class="pass-plate-body">
+          <h3 class="pass-plate-title">Line-caught sea bream</h3>
+          <div class="pass-plate-method">Cornish Dayboat &bull; Oak Ember Grill</div>
+          <p class="pass-plate-desc">Whole dayboat bream grilled over white oak embers with fire-blistered lemon, wild sea purslane, and raw cold-pressed olive oil.</p>
+          <div class="pass-plate-footer">
+            <span class="pass-plate-price tabular">£34</span>
+            <a href="#visit" class="btn" style="padding:0.55rem 1.1rem;font-size:0.9rem;">Reserve Table</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pass-plate" data-method="smoke">
+        <div class="pass-plate-photo">
+          <img src="img/shortrib.jpg" alt="12-hour oak smoked prime short rib" loading="lazy">
+          <div class="pass-plate-heat">12-Hour Smoke</div>
+        </div>
+        <div class="pass-plate-body">
+          <h3 class="pass-plate-title">Prime short rib</h3>
+          <div class="pass-plate-method">Hereford Aged 45d &bull; Molasses Glaze</div>
+          <p class="pass-plate-desc">Slow-smoked for twelve hours over seasoned oak logs, finished with an ember molasses glaze and roasted bone marrow jus.</p>
+          <div class="pass-plate-footer">
+            <span class="pass-plate-price tabular">£38</span>
+            <a href="#visit" class="btn" style="padding:0.55rem 1.1rem;font-size:0.9rem;">Reserve Table</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pass-plate" data-method="ash">
+        <div class="pass-plate-photo">
+          <img src="img/celeriac.jpg" alt="Whole roasted ember celeriac" loading="lazy">
+          <div class="pass-plate-heat">Ash Immersion</div>
+        </div>
+        <div class="pass-plate-body">
+          <h3 class="pass-plate-title">Ember celeriac</h3>
+          <div class="pass-plate-method">Suffolk Organic &bull; Brown Butter</div>
+          <p class="pass-plate-desc">Whole organic celeriac buried directly into glowing ash embers, served with nutty browned cultured butter and toasted hazelnuts.</p>
+          <div class="pass-plate-footer">
+            <span class="pass-plate-price tabular">£12</span>
+            <a href="#visit" class="btn" style="padding:0.55rem 1.1rem;font-size:0.9rem;">Reserve Table</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREED BAND -->
+<section class="creed-band">
+  <div class="container">
+    <div class="creed-quote">“We cook over fire because fire remembers everything.”</div>
+    <div class="creed-source">Ascua House Rule</div>
+  </div>
+</section>
+
+<!-- SERVICE GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="container">
+    <h2 style="font-size:clamp(2.4rem,4.5vw,3.6rem);color:var(--ink);">Last Night at the Fire</h2>
+    <p style="color:var(--muted);font-size:1.2rem;max-width:58ch;margin-top:0.75rem;">
+      Atmosphere from the live hearth, communal dining tables, and natural wine cellar.
+    </p>
+
+    <div class="gallery-grid">
+      <figure class="gallery-card">
+        <div class="gallery-frame">
+          <img src="img/dining-room.jpg" alt="The dining room at night with candlelit tables" loading="lazy">
+        </div>
+        <figcaption>
+          <b>The Dining Room at Night</b>
+          Communal oak trestle tables, low amber candle glow, and warmth radiating from the live hearth.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card">
+        <div class="gallery-frame">
+          <img src="img/flatbread.jpg" alt="Wood-fired sourdough flatbread" loading="lazy">
+        </div>
+        <figcaption>
+          <b>Hearth Sourdough Flatbread</b>
+          Estate grain sourdough, flash-blistered at 500°C over beech coals, sea-salted cultured churned butter.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card">
+        <div class="gallery-frame">
+          <img src="img/bonemarrow.jpg" alt="Hearth roasted bone marrow canoe" loading="lazy">
+        </div>
+        <figcaption>
+          <b>Smoked Bone Marrow</b>
+          Wood-oven roasted marrow canoe, fire-charred heritage sourdough, shallot and parsley salad.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card">
+        <div class="gallery-frame">
+          <img src="img/tart.jpg" alt="Burnt heather honey tart" loading="lazy">
+        </div>
+        <figcaption>
+          <b>Burnt Honey Tart</b>
+          Caramelised over banking embers, raw Scottish heather honey, flaked sea salt, clotted Jersey cream.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONAL MENU WITH SOMMELIER PAIRING HOOKS -->
+<section class="section" id="menu">
+  <div class="container">
+    <h2 style="font-size:clamp(2.4rem,4.5vw,3.6rem);color:var(--ink);text-align:center;">Seasonal Hearth Menu</h2>
+    <p style="color:var(--muted);font-size:1.2rem;text-align:center;max-width:62ch;margin:0.75rem auto 0;">
+      Prepared daily over live wood embers. Click any dish pairing to highlight matching cellar bottles.
+    </p>
+
+    <div class="menu-table-container">
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Dish & Origin</th>
+            <th>Preparation & Accompaniment</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="menu-dish-title">Hearth sourdough flatbread</span>
+              <span class="menu-provenance-badge">Estate Grains</span>
+              <div><span class="pair-pill" onclick="highlightWine('ribolla')">Pair: Skin-Contact Ribolla</span></div>
+            </td>
+            <td class="menu-technique-copy">Flash-blistered at 500°C over beech coals, charred edge, cultured churned butter.</td>
+            <td class="menu-price-val tabular">£8</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="menu-dish-title">Ember-roasted celeriac</span>
+              <span class="menu-provenance-badge">Suffolk Organic</span>
+              <div><span class="pair-pill" onclick="highlightWine('ribolla')">Pair: Skin-Contact Ribolla</span></div>
+            </td>
+            <td class="menu-technique-copy">Whole roasted in oak ash, brown butter hazelnut vinaigrette, wild herb oil.</td>
+            <td class="menu-price-val tabular">£12</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="menu-dish-title">Line-caught sea bream</span>
+              <span class="menu-provenance-badge">Cornish Dayboat</span>
+              <div><span class="pair-pill" onclick="highlightWine('albarino')">Pair: Mineral Albariño</span></div>
+            </td>
+            <td class="menu-technique-copy">Direct gridiron ember sear, charred Sorrento lemon, sea purslane.</td>
+            <td class="menu-price-val tabular">£34</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="menu-dish-title">Grilled prime short rib</span>
+              <span class="menu-provenance-badge">Hereford 45-Day</span>
+              <div><span class="pair-pill" onclick="highlightWine('etna')">Pair: Volcanic Etna Rosso</span></div>
+            </td>
+            <td class="menu-technique-copy">12-hour gentle wood smoke, caramelised ember molasses glaze, bone marrow jus.</td>
+            <td class="menu-price-val tabular">£38</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="menu-dish-title">Charred winter leek</span>
+              <span class="menu-provenance-badge">Kent Valleys</span>
+              <div><span class="pair-pill" onclick="highlightWine('poulsard')">Pair: Natural Jura Poulsard</span></div>
+            </td>
+            <td class="menu-technique-copy">Direct coal charring, elderflower vinegar reduction, toasted pumpkin seeds.</td>
+            <td class="menu-price-val tabular">£10</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="menu-dish-title">Smoked bone marrow</span>
+              <span class="menu-provenance-badge">Pasture Fed</span>
+              <div><span class="pair-pill" onclick="highlightWine('poulsard')">Pair: Natural Jura Poulsard</span></div>
+            </td>
+            <td class="menu-technique-copy">Wood-oven roasted, grilled heritage sourdough, caper & parsley leaf salad.</td>
+            <td class="menu-price-val tabular">£14</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="menu-dish-title">Burnt honey tart</span>
+              <span class="menu-provenance-badge">Wild Heather</span>
+              <div><span class="pair-pill" onclick="highlightWine('petnat')">Pair: Ancestral Pét-Nat</span></div>
+            </td>
+            <td class="menu-technique-copy">Caramelised over banking embers, raw Jersey clotted cream, flaked sea salt.</td>
+            <td class="menu-price-val tabular">£9</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CELLAR & SOMMELIER HARMONIES -->
+<section class="section cellar-section" id="cellar">
+  <div class="container">
+    <h2 style="font-size:clamp(2.4rem,4.5vw,3.6rem);color:var(--ink);text-align:center;">The Cellar & Sommelier Pairings</h2>
+    <p style="color:var(--muted);font-size:1.2rem;text-align:center;max-width:64ch;margin:0.75rem auto 0;">
+      Low-intervention, volcanic, and skin-contact natural wines curated to cut through wood smoke and fat.
+    </p>
+
+    <div class="cellar-grid">
+      <div class="wine-entry" id="wine-ribolla">
+        <div class="wine-header">
+          <div class="wine-name">Skin-Contact Ribolla</div>
+          <div class="wine-price-tag tabular">£10 / £40</div>
+        </div>
+        <div class="wine-provenance">Ribolla Gialla &bull; Friuli, Italy &bull; 60 days maceration</div>
+        <div class="wine-pairing-block">
+          <span class="wine-pairing-label">Sommelier Harmony</span>
+          <p class="wine-pairing-text">Tannic structure and dried stone fruit slice cleanly across the <em>Ember Celeriac</em> and blistered flatbreads.</p>
+        </div>
+      </div>
+
+      <div class="wine-entry" id="wine-etna">
+        <div class="wine-header">
+          <div class="wine-name">Volcanic Etna Rosso</div>
+          <div class="wine-price-tag tabular">£12 / £48</div>
+        </div>
+        <div class="wine-provenance">Nerello Mascalese &bull; Mount Etna, Sicily &bull; Volcanic soils</div>
+        <div class="wine-pairing-block">
+          <span class="wine-pairing-label">Sommelier Harmony</span>
+          <p class="wine-pairing-text">Ashy minerality and wild red cherry notes amplify the deep charred crust of the <em>12-Hour Smoked Short Rib</em>.</p>
+        </div>
+      </div>
+
+      <div class="wine-entry" id="wine-albarino">
+        <div class="wine-header">
+          <div class="wine-name">Mineral House White</div>
+          <div class="wine-price-tag tabular">£8 / £30</div>
+        </div>
+        <div class="wine-provenance">Albariño &bull; Rías Baixas, Spain &bull; Unfined & crisp</div>
+        <div class="wine-pairing-block">
+          <span class="wine-pairing-label">Sommelier Harmony</span>
+          <p class="wine-pairing-text">Saline acidity and citrus zest balance the olive oil and delicate grilled flesh of the <em>Line-caught sea bream</em>.</p>
+        </div>
+      </div>
+
+      <div class="wine-entry" id="wine-poulsard">
+        <div class="wine-header">
+          <div class="wine-name">Natural Jura Poulsard</div>
+          <div class="wine-price-tag tabular">£11 / £45</div>
+        </div>
+        <div class="wine-provenance">Poulsard &bull; Arbois, France &bull; Zero added sulphur</div>
+        <div class="wine-pairing-block">
+          <span class="wine-pairing-label">Sommelier Harmony</span>
+          <p class="wine-pairing-text">Cranberry acidity and wild bramble provide refreshing tension against rich <em>Smoked Bone Marrow</em>.</p>
+        </div>
+      </div>
+
+      <div class="wine-entry" id="wine-petnat">
+        <div class="wine-header">
+          <div class="wine-name">Ancestral Pét-Nat Rosé</div>
+          <div class="wine-price-tag tabular">£9 / £36</div>
+        </div>
+        <div class="wine-provenance">Gamay &bull; Beaujolais, France &bull; Méthode ancestrale</div>
+        <div class="wine-pairing-block">
+          <span class="wine-pairing-label">Sommelier Harmony</span>
+          <p class="wine-pairing-text">Gentle natural sparkle and tart raspberry elevate the smoky sweet crust of the <em>Burnt Honey Tart</em>.</p>
+        </div>
+      </div>
+
+      <div class="wine-entry" id="wine-champagne">
+        <div class="wine-header">
+          <div class="wine-name">Grower Champagne</div>
+          <div class="wine-price-tag tabular">£15 / £72</div>
+        </div>
+        <div class="wine-provenance">Pinot Noir & Chardonnay &bull; Vallée de la Marne &bull; Extra Brut</div>
+        <div class="wine-pairing-block">
+          <span class="wine-pairing-label">Sommelier Harmony</span>
+          <p class="wine-pairing-text">Toasted brioche complexity and laser tension; perfect first pour beside the hearth counter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATIONS WITH ATMOSPHERIC SEATING SELECTION -->
+<section class="section booking-section" id="visit">
+  <div class="container">
+    <div class="booking-card">
+      <h2>Reserve by the Fire</h2>
+      <p class="booking-subtext">Choose your preferred hearth atmosphere and reserve an evening service sitting.</p>
+
+      <!-- Atmospheric Seating Bar -->
+      <div class="seating-preview-bar">
+        <div class="seating-option active" onclick="selectAtmosphere('Hearth Counter', this)">
+          <span class="seating-title">Hearth Counter</span>
+          <span class="seating-desc">Front row seats watching live oak logs, grill pitmasters, and embers.</span>
+        </div>
+        <div class="seating-option" onclick="selectAtmosphere('Dining Room', this)">
+          <span class="seating-title">Dining Room</span>
+          <span class="seating-desc">Communal oak trestle table under low ambient candlelight.</span>
+        </div>
+        <div class="seating-option" onclick="selectAtmosphere('Chef\'s Pass', this)">
+          <span class="seating-title">Chef's Pass</span>
+          <span class="seating-desc">Overlooking the final plating pass as dishes leave the fire.</span>
+        </div>
+      </div>
+
+      <form id="res-form" class="booking-form">
+        <input type="hidden" id="selected-seat" name="seating" value="Hearth Counter">
+        
+        <div class="field-group">
+          <label for="res-name">Your Full Name</label>
+          <input type="text" id="res-name" name="name" placeholder="E.g. Elena Vance" required>
+        </div>
+        <div class="field-group">
+          <label for="res-email">Email Address</label>
+          <input type="email" id="res-email" name="email" placeholder="name@domain.com" required>
+        </div>
+        <div class="field-group">
+          <label for="res-phone">Phone Number</label>
+          <input type="tel" id="res-phone" name="phone" placeholder="+44 7700 900077" required>
+        </div>
+        <div class="field-group">
+          <label for="res-party">Party Size</label>
+          <select id="res-party" name="party">
+            <option value="1">1 Guest — Counter Stool</option>
+            <option value="2" selected>2 Guests — Intimate Table</option>
+            <option value="4">4 Guests — Dining Table</option>
+            <option value="6">6 Guests — Trestle Table</option>
+            <option value="8">8+ Guests — Chef's Pass</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="res-date">Reservation Date</label>
+          <input type="date" id="res-date" name="date" required>
+        </div>
+        <div class="field-group">
+          <label for="res-time">Sitting Time</label>
+          <select id="res-time" name="time">
+            <option value="18:00">18:00 — Early Hearth</option>
+            <option value="19:00" selected>19:00 — Main Service</option>
+            <option value="20:30">20:30 — Late Service</option>
+            <option value="21:30">21:30 — Night Embers</option>
+          </select>
+        </div>
+        <button type="submit" class="btn" style="grid-column:1/-1;font-size:1.15rem;padding:1.15rem;">Confirm Table Reservation</button>
+      </form>
+
+      <!-- Inline Confirmation Slip (No Disruptive Modal) -->
+      <div id="confirmation-slip" class="confirmation-slip">
+        <h3 style="font-size:1.9rem;color:var(--ink);margin-bottom:0.4rem;">Table Reserved at Ascua</h3>
+        <p style="color:var(--muted);font-size:1.05rem;">Your reservation has been confirmed and logged with our hearth host.</p>
+        <div class="confirmation-code" id="slip-code">ASCUA-8492</div>
+        <p id="slip-details" style="font-size:1.15rem;color:var(--ink);font-weight:600;"></p>
+        <p style="color:var(--muted);font-size:0.95rem;margin-top:0.8rem;">A confirmation slip has been sent to your email. We look forward to welcoming you to the hearth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Ascua<span>.</span></div>
+        <p style="font-size:1.1rem;max-width:40ch;">Wood-Fired Ember Kitchen & Natural Wine Cellar &bull; London</p>
+      </div>
+      <div class="footer-meta">
+        <p>Tuesday &ndash; Sunday &bull; 17:30 &ndash; Late</p>
+        <p>Enquiries: <a href="mailto:hello@ascua.example">hello@ascua.example</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Ascua &mdash; Ember Kitchen &bull; Designed by Draft Works Studio</span>
+      <span>Palette: Orangish-White (`#F4E8D0`), Ember Orange (`#BE4208`), Deep Brown (`#4A3728`)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 1. Set default reservation date to tomorrow
+  const dateInput = document.getElementById('res-date');
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  dateInput.value = tomorrow.toISOString().split('T')[0];
+
+  // 2. Interactive Hearth Heat Filtering
+  function filterHearth(method, el) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+
+    const plates = document.querySelectorAll('.pass-plate');
+    plates.forEach(plate => {
+      if (method === 'all' || plate.dataset.method === method) {
+        plate.classList.remove('dimmed');
+      } else {
+        plate.classList.add('dimmed');
+      }
+    });
+  }
+
+  // 3. Interactive Sommelier Wine Highlighting
+  function highlightWine(wineKey) {
+    document.querySelectorAll('.wine-entry').forEach(w => w.classList.remove('highlighted'));
+    const target = document.getElementById(`wine-${wineKey}`);
+    if (target) {
+      target.classList.add('highlighted');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  // 4. Atmospheric Seating Selector
+  function selectAtmosphere(name, el) {
+    document.querySelectorAll('.seating-option').forEach(opt => opt.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('selected-seat').value = name;
+  }
+
+  // 5. Reservation Submission Slip
+  const form = document.getElementById('res-form');
+  const slip = document.getElementById('confirmation-slip');
+  const slipCode = document.getElementById('slip-code');
+  const slipDetails = document.getElementById('slip-details');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('res-name').value;
+    const party = document.getElementById('res-party').value;
+    const time = document.getElementById('res-time').value;
+    const date = document.getElementById('res-date').value;
+    const seating = document.getElementById('selected-seat').value;
+
+    const codeNum = Math.floor(1000 + Math.random() * 9000);
+    slipCode.textContent = `ASCUA-${codeNum}`;
+    slipDetails.textContent = `${name} • Party of ${party} • ${seating} • ${date} at ${time}`;
+    slip.style.display = 'block';
+    slip.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // 6. Mobile navigation toggle
+  const menuBtn = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  menuBtn && menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.style.display === 'flex';
+    navLinks.style.display = isOpen ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '100%';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'var(--paper)';
+    navLinks.style.padding = '1.5rem 2rem';
+    navLinks.style.borderTop = '1px solid rgba(74,55,40,0.18)';
+  });
+</script>
+</body>
+</html>
