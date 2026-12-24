@@ -966,6 +966,51 @@
     .hero-photo { animation: none; }
     .ember-canvas { display: none; }
   }
+
+  /* Upgrades on the original light theme */
+  @media(min-width:961px){
+    .hero{padding:0;min-height:calc(100svh - 64px);display:grid;position:relative}
+    .hero .hero-grid{align-items:center;padding-top:56px;padding-bottom:56px}
+    .hero-figure{position:absolute;top:0;bottom:0;right:0;width:46%;margin:0}
+    .hero-figure .hero-photo{height:100%;aspect-ratio:auto;border-radius:0;border:0}
+    .hero-figure .hero-photo img{width:100%;height:100%;object-fit:cover}
+    .hero-caption{position:absolute;left:16px;right:16px;bottom:14px;color:#FFF4E2;text-shadow:0 1px 8px #000}
+    .hero-caption span{color:inherit}
+    .hero-grid>div:first-child{max-width:50%}
+    .hero h1{font-size:clamp(48px,5.4vw,76px)}
+  }
+  .ticker{background:var(--ember);color:#FFF1DC;overflow:hidden;white-space:nowrap;padding:14px 0;font:italic 18px var(--font-serif)}
+  .ticker div{display:inline-block;animation:run 30s linear infinite}
+  .ticker span{padding:0 28px}
+  @keyframes run{to{transform:translateX(-50%)}}
+  #cellar{background:var(--ember)}
+  #cellar .section-title,#cellar .section-desc{color:#FFF1DC}
+  .pass-plate.is-in:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(120,50,10,.18)}
+  .menu-table td{transition:background .35s}
+  .menu-table tr.lit td{background:rgba(168,58,7,.1)}
+  .demo-note{text-align:center;padding:14px 24px;font:13px var(--font-sans);color:var(--ink-muted)}
+  @media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+  @media(min-width:961px){.hero .hero-grid{width:100%;align-content:center}.hero-grid>div:first-child{max-width:520px}}
+  @media(max-width:960px){.hero{padding-top:0}.hero .hero-grid{gap:28px}.hero-figure{order:-1;margin:0 -24px}
+    .hero-figure .hero-photo{border-radius:0;border:0;aspect-ratio:4/3}.hero-photo img{width:100%;height:100%;object-fit:cover}.hero-caption{display:none}}
+
+  .creed-band,.booking-section{background:radial-gradient(ellipse 65% 80% at 50% 100%,rgba(168,58,7,.38),transparent 72%),var(--hearth)}
+  
+  @media(max-width:720px){
+    .menu-table,.menu-table tbody{display:block}.menu-table thead{display:none}
+    .menu-table tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:16px;border-bottom:1px solid var(--hairline)}
+    .menu-table td{display:block;padding:0;border:0}
+    .menu-table td:nth-child(1){grid-area:1/1}.menu-table td:nth-child(3){grid-area:1/2}.menu-table td:nth-child(2){grid-area:2/1/3/3;padding-top:8px}
+    .pair-link{text-align:left}
+  }
+
+  /* Paper grain and firelight behind the cream sections */
+  :root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  body,.hero,#pass,#menu{background-image:var(--grain),radial-gradient(ellipse 70% 45% at 0% 20%,rgba(232,120,40,.2),transparent 70%),radial-gradient(ellipse 70% 45% at 100% 80%,rgba(200,70,10,.18),transparent 70%)}
+  .section-alt:not(#cellar){background-image:var(--grain),radial-gradient(ellipse 70% 50% at 100% 15%,rgba(232,120,40,.22),transparent 70%),radial-gradient(ellipse 70% 50% at 0% 90%,rgba(200,70,10,.16),transparent 70%)}
+  #cellar{background-image:var(--grain),radial-gradient(ellipse 90% 60% at 50% 100%,rgba(255,150,60,.35),transparent 70%)}
+  @media(max-width:720px){.menu-table tr.lit td{background:transparent}.menu-table tr.lit{background:rgba(168,58,7,.1)}.menu-table tr{transition:background .35s}}
 </style>
 </head>
 <body>
@@ -1047,6 +1092,8 @@
       </figure>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div><span>Oak and beechwood fire</span><span>Cornish dayboat fish</span><span>Short rib smoked for twelve hours</span><span>Natural wine by the glass</span><span>Tuesday to Sunday from 17:30</span><span>Oak and beechwood fire</span><span>Cornish dayboat fish</span><span>Short rib smoked for twelve hours</span><span>Natural wine by the glass</span><span>Tuesday to Sunday from 17:30</span><span>Oak and beechwood fire</span><span>Cornish dayboat fish</span><span>Short rib smoked for twelve hours</span><span>Natural wine by the glass</span><span>Tuesday to Sunday from 17:30</span><span>Oak and beechwood fire</span><span>Cornish dayboat fish</span><span>Short rib smoked for twelve hours</span><span>Natural wine by the glass</span><span>Tuesday to Sunday from 17:30</span></div></div>
 
   <!-- From the Pass -->
   <section class="section" id="pass">
@@ -1423,119 +1470,56 @@
       <span>Enquiries: <a href="mailto:hello@ascua.example">hello@ascua.example</a></span>
     </div>
   </div>
+<p class="demo-note">Demo website. Ascua, its menu, prices and bookings are samples.</p>
 </footer>
 
 <script>
-  // 1. Ambient Rising Hearth Embers & Warm Ash Canvas
-  (function initEmberCanvas() {
+  // 1. Rising sparks: soft glow with a short hot streak, kept mostly to the side margins
+  (function initSparks() {
     const canvas = document.getElementById('emberCanvas');
-    if (!canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
-    const darkZones = Array.from(document.querySelectorAll('[data-dark-zone="true"]'));
-    let width = 0;
-    let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let running = true;
-    let rafId = null;
-
-    const pointer = { x: -999, y: -999, vx: 0 };
-    let lastPx = 0;
-
+    let w = 0, h = 0;
+    const glow = document.createElement('canvas');
+    glow.width = glow.height = 64;
+    const g = glow.getContext('2d');
+    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(255,196,110,1)');
+    grad.addColorStop(0.18, 'rgba(240,112,28,.8)');
+    grad.addColorStop(0.45, 'rgba(214,78,10,.22)');
+    grad.addColorStop(1, 'rgba(214,78,10,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 64);
     function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
-    function spawnEmber(randomY) {
-      return {
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : height + 10 + Math.random() * 40,
-        r: 1.2 + Math.random() * 2.2,
-        vy: 0.25 + Math.random() * 0.55,
-        swayAmp: 0.25 + Math.random() * 0.55,
-        swayFreq: 0.008 + Math.random() * 0.012,
-        phase: Math.random() * Math.PI * 2,
-        life: Math.random(),
-        flickerSpeed: 0.03 + Math.random() * 0.04
-      };
+    function spawn(anywhere) {
+      const edge = Math.random() < 0.75;
+      const side = Math.random() < 0.5;
+      const x = edge ? (side ? Math.random() * w * 0.12 : w - Math.random() * w * 0.12) : Math.random() * w;
+      return { x, y: anywhere ? Math.random() * h : h + 20, s: 5 + Math.pow(Math.random(), 2) * 15,
+        v: 0.4 + Math.random() * 0.9, p: Math.random() * 6.28 };
     }
-
     resize();
-    const count = Math.min(34, Math.max(18, Math.floor(width / 44)));
-    const embers = Array.from({ length: count }, () => spawnEmber(true));
-
     window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('pointermove', (e) => {
-      pointer.vx = Math.max(-4, Math.min(4, (e.clientX - lastPx) * 0.12));
-      lastPx = e.clientX;
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-    }, { passive: true });
-
-    document.addEventListener('visibilitychange', () => {
-      running = !document.hidden;
-      if (running && !rafId) loop();
-    });
-
-    function isOverDarkZone(y) {
-      for (let i = 0; i < darkZones.length; i++) {
-        const rect = darkZones[i].getBoundingClientRect();
-        if (y >= rect.top && y <= rect.bottom) return true;
-      }
-      return false;
-    }
-
-    function loop() {
-      if (!running) {
-        rafId = null;
-        return;
-      }
-      ctx.clearRect(0, 0, width, height);
-      pointer.vx *= 0.92;
-
-      for (let i = 0; i < embers.length; i++) {
-        const p = embers[i];
-        p.phase += p.swayFreq;
-        p.life += p.flickerSpeed;
-        p.y -= p.vy;
-        p.x += Math.sin(p.phase) * p.swayAmp;
-
-        // Subtle air draft when cursor moves nearby
-        const dist = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-        if (dist < 140) {
-          p.x += pointer.vx * (1 - dist / 140) * 0.9;
-        }
-
-        if (p.y < -12 || p.x < -20 || p.x > width + 20) {
-          embers[i] = spawnEmber(false);
-          continue;
-        }
-
-        const flicker = 0.55 + 0.45 * Math.sin(p.life);
-        const overDark = isOverDarkZone(p.y);
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        if (overDark) {
-          // Glowing wood-fire sparks over dark hearth sections
-          ctx.fillStyle = `rgba(235, 118, 42, ${0.42 * flicker})`;
-        } else {
-          // Subtle warm ember/cinder flecks on paper sections
-          ctx.fillStyle = `rgba(168, 58, 7, ${0.22 * flicker})`;
-        }
-        ctx.fill();
-      }
-
-      rafId = requestAnimationFrame(loop);
-    }
-
-    loop();
+    const sparks = Array.from({ length: window.innerWidth < 700 ? 24 : 55 }, () => spawn(true));
+    (function loop() {
+      ctx.clearRect(0, 0, w, h);
+      sparks.forEach((k, i) => {
+        k.p += 0.025; k.y -= k.v;
+        const dx = Math.sin(k.p) * 0.45; k.x += dx;
+        const fade = Math.min(1, k.y / (h * 0.45));
+        ctx.globalAlpha = Math.max(0, fade * (0.7 + 0.3 * Math.sin(k.p * 4)));
+        ctx.drawImage(glow, k.x - k.s / 2, k.y - k.s / 2, k.s, k.s);
+        ctx.strokeStyle = '#E0600F'; ctx.lineWidth = k.s / 11; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(k.x, k.y); ctx.lineTo(k.x - dx * 6, k.y + k.v * 7); ctx.stroke();
+        if (k.y < -20) sparks[i] = spawn(false);
+      });
+      requestAnimationFrame(loop);
+    })();
   })();
 
   // 2. Scroll Reveals
@@ -1654,6 +1638,12 @@
       slip.style.display = 'block';
       slip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
+  }
+
+  // Menu rows tint as they cross the middle of the screen
+  if ('IntersectionObserver' in window) {
+    const lit = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('lit', e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+    document.querySelectorAll('.menu-table tbody tr').forEach((r) => lit.observe(r));
   }
 
   // 10. Mobile menu
